@@ -70,16 +70,9 @@
       letter-spacing: -.01em;
     }
     .role { margin: 0; font-size: clamp(1.1rem, 2.2vw, 1.3rem); color: #c9def2; }
-    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 24px; }
-    .btn { display: inline-block; padding: 11px 18px; border-radius: 10px; font-weight: 600; text-decoration: none; }
-    .btn-primary { background: #fff; color: #0d2a47; }
-    .btn:hover { opacity: .9; }
-    .btn-icon {
-      display: inline-flex; align-items: center; justify-content: center;
-      width: 44px; height: 44px; border-radius: 10px;
-      color: #fff; border: 1px solid rgba(255,255,255,.3); text-decoration: none;
-    }
-    .btn-icon:hover { background: rgba(255,255,255,.1); }
+    .hero-list { list-style: none; margin: 20px 0 0; padding: 0; display: grid; gap: 6px; }
+    .hero-list li { display: flex; align-items: baseline; gap: 10px; color: #c9def2; font-size: clamp(1rem, 1.7vw, 1.12rem); }
+    .hero-list li::before { content: "—"; color: #7fb0dd; }
 
     main { padding: 24px 0 24px; }
     section { padding: 36px 0 8px; }
@@ -95,7 +88,7 @@
     .project-list h3 { margin: 0 0 6px; font-size: 1.12rem; line-height: 1.35; }
     .project-list p { margin: 0; color: var(--muted); font-size: .95rem; }
 
-    .stack-grid { display: grid; grid-template-columns: 1.35fr 1fr 1.2fr; gap: 16px; }
+    .stack-grid { display: grid; grid-template-columns: 1.5fr 1fr 1.3fr; gap: 16px; }
     .stack-card {
       border-radius: 16px;
       padding: 20px;
@@ -110,15 +103,17 @@
       font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; font-weight: 700; color: var(--muted);
     }
     .stack-card-title::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--dot); }
-    .tech-list { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tech-list { display: flex; flex-wrap: wrap; gap: 10px; }
     .tech {
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 5px 11px 5px 8px; border-radius: 999px;
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 8px 15px 8px 10px; border-radius: 999px;
       border: 1px solid var(--border); background: #fff;
-      font-size: .88rem; line-height: 1.2;
+      font-size: 1rem; line-height: 1.2;
+      box-shadow: 0 1px 2px rgba(16,24,40,.04);
+      transition: transform .15s ease, border-color .15s ease;
     }
-    .tech.noicon { padding-left: 11px; }
-    .tech img { width: 16px; height: 16px; display: block; }
+    .tech:hover { transform: translateY(-1px); border-color: var(--dot); }
+    .tech img { width: 24px; height: 24px; display: block; object-fit: contain; }
 
     .contact-box {
       background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
@@ -140,7 +135,7 @@
     }
     @media print {
       .hero { background: #fff; color: #000; padding: 0; }
-      .hero::before, .hero::after, .actions { display: none; }
+      .hero::before, .hero::after { display: none; }
       .role { color: #333; }
       body { background: #fff; }
     }
@@ -152,12 +147,11 @@
       <div class="hero-text">
         <h1>Илья Ильинский</h1>
         <p class="role">Python-разработка и аналитика данных</p>
-        <div class="actions">
-          <a class="btn btn-primary" href="#projects">Проекты</a>
-          <a class="btn-icon" href="https://t.me/prof410" aria-label="Telegram" title="Telegram">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
-          </a>
-        </div>
+        <ul class="hero-list">
+          <li>внедрение ИИ</li>
+          <li>парсинг данных</li>
+          <li>автоматизация</li>
+        </ul>
       </div>
       <div class="hero-photo">
         <img src="assets/avatar.jpg" alt="Илья Ильинский">
@@ -170,7 +164,7 @@
       <h2>Обо мне</h2>
       <div class="about">
         <p>Работаю в электроэнергетике: аналитика данных, сбор и обработка информации, автоматизация процессов. Пишу на Python: парсеры, Telegram-боты, отчёты, ИИ-поиск по документам.</p>
-        <p>Люблю доводить задачу от идеи до работающего сервиса — от сбора данных до интерфейса и внедрения.</p>
+        <p>Активно использую ИИ в программировании и работе: Hermes и DeepSeek Harness помогают писать и проверять код, разбирать данные и документацию, автоматизировать рутинные задачи.</p>
       </div>
     </section>
 
@@ -207,26 +201,26 @@
         <div class="stack-card stack-data">
           <div class="stack-card-title">Данные</div>
           <div class="tech-list">
-            <span class="tech"><img src="https://cdn.simpleicons.org/python/3776AB" alt="">Python</span>
-            <span class="tech"><img src="https://cdn.simpleicons.org/pandas/150458" alt="">pandas</span>
-            <span class="tech noicon">Excel</span>
-            <span class="tech"><img src="https://cdn.simpleicons.org/googlesheets/34A853" alt="">Google Таблицы</span>
-            <span class="tech"><img src="https://cdn.simpleicons.org/jupyter/F37626" alt="">Jupyter</span>
+            <span class="tech"><img src="assets/icons/python.svg" alt="" width="24" height="24">Python</span>
+            <span class="tech"><img src="assets/icons/pandas.svg" alt="" width="24" height="24">pandas</span>
+            <span class="tech"><img src="assets/icons/excel.svg" alt="" width="24" height="24">Excel</span>
+            <span class="tech"><img src="assets/icons/google-sheets.svg" alt="" width="24" height="24">Google Таблицы</span>
+            <span class="tech"><img src="assets/icons/jupyter.svg" alt="" width="24" height="24">Jupyter</span>
           </div>
         </div>
         <div class="stack-card stack-web">
           <div class="stack-card-title">Web</div>
           <div class="tech-list">
-            <span class="tech"><img src="https://cdn.simpleicons.org/fastapi/009688" alt="">FastAPI</span>
-            <span class="tech"><img src="https://cdn.simpleicons.org/react/61DAFB" alt="">React</span>
+            <span class="tech"><img src="assets/icons/fastapi.svg" alt="" width="24" height="24">FastAPI</span>
+            <span class="tech"><img src="assets/icons/react.svg" alt="" width="24" height="24">React</span>
           </div>
         </div>
         <div class="stack-card stack-ai">
           <div class="stack-card-title">ИИ и интеграции</div>
           <div class="tech-list">
-            <span class="tech noicon">LLM</span>
-            <span class="tech noicon">RAG</span>
-            <span class="tech"><img src="https://cdn.simpleicons.org/telegram/26A5E4" alt="">Telegram · Telethon</span>
+            <span class="tech"><img src="assets/icons/llm.svg" alt="" width="24" height="24">LLM</span>
+            <span class="tech"><img src="assets/icons/rag.svg" alt="" width="24" height="24">RAG</span>
+            <span class="tech"><img src="assets/icons/telegram.svg" alt="" width="24" height="24">Telegram · Telethon</span>
           </div>
         </div>
       </div>

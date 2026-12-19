@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Илья Ильинский — разработчик и аналитик данных</title>
+  <meta name="description" content="Портфолио Ильи Ильинского: ИИ-помощники по документам, сбор и обработка данных, автоматизация.">
+  <meta property="og:title" content="Илья Ильинский — разработчик и аналитик данных">
+  <meta property="og:description" content="ИИ-помощники по документам · сбор и обработка данных · автоматизация">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://prof410.github.io/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e2440'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='36' font-weight='700' text-anchor='middle' fill='%23ffffff'%3EИ%3C/text%3E%3C/svg%3E">
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --surface: #ffffff;
+      --text: #1b2430;
+      --muted: #5b6b7f;
+      --accent: #1d5d9b;
+      --accent-soft: #e8f0fa;
+      --border: #dce5ef;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    a { color: var(--accent); }
+    .container { width: min(960px, calc(100% - 48px)); margin: 0 auto; }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 72px 0 60px;
+      color: #fff;
+      background:
+        radial-gradient(70% 120% at 92% 0%, rgba(59,130,246,.35), transparent 55%),
+        linear-gradient(135deg, #0b1220 0%, #0e2440 55%, #17466d 100%);
+    }
+    .hero::before, .hero::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      border: 2px solid rgba(125, 175, 226, .2);
+      pointer-events: none;
+    }
+    .hero::before { width: 420px; height: 420px; right: -140px; top: -170px; }
+    .hero::after { width: 280px; height: 280px; right: -70px; top: -100px; }
+    .hero .container { position: relative; z-index: 1; }
+    .eyebrow { margin: 0; color: #8fb7da; font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+    h1 { margin: 10px 0 4px; font-size: clamp(2.4rem, 6vw, 3.8rem); line-height: 1.1; letter-spacing: -.02em; }
+    .role { margin: 0; font-size: clamp(1.1rem, 2.2vw, 1.4rem); color: #c9def2; }
+    .lead { max-width: 620px; margin: 18px 0 28px; color: #a9c3db; font-size: 1.02rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn { display: inline-block; padding: 11px 18px; border-radius: 10px; font-weight: 600; text-decoration: none; }
+    .btn-primary { background: #fff; color: #0d2a47; }
+    .btn-ghost { color: #fff; border: 1px solid rgba(255,255,255,.3); }
+    .btn:hover { opacity: .9; }
+
+    main { padding: 28px 0 24px; }
+    section { padding: 36px 0 8px; }
+    .section-label { margin: 0 0 6px; color: var(--accent); font-size: 12px; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; }
+    h2 { margin: 0 0 16px; font-size: clamp(1.5rem, 3vw, 2rem); letter-spacing: -.01em; }
+    p { margin: 0 0 12px; }
+    .muted { color: var(--muted); }
+
+    .about { max-width: 760px; }
+
+    .experience {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 14px;
+      padding: 24px 28px;
+    }
+    .experience h3 { margin: 0 0 2px; font-size: 1.15rem; }
+    .experience .exp-meta { margin: 0 0 12px; color: var(--muted); font-size: .95rem; }
+    .experience ul { margin: 0; padding-left: 20px; }
+    .experience li { margin: 4px 0; }
+
+    .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
+    .project {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+    }
+    .project-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .project-num { color: #9fb3c8; font-size: 13px; font-weight: 700; letter-spacing: .08em; }
+    .tag { display: inline-block; padding: 2px 9px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: 12px; font-weight: 600; }
+    .project h3 { margin: 0 0 8px; font-size: 1.12rem; line-height: 1.35; }
+    .project p { margin: 0; color: var(--muted); font-size: .95rem; }
+
+    .stack-group { margin-bottom: 16px; }
+    .stack-group h3 { margin: 0 0 8px; font-size: .95rem; color: var(--muted); font-weight: 600; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      display: inline-block; padding: 5px 12px; border: 1px solid var(--border);
+      background: var(--surface); border-radius: 999px; font-size: .9rem;
+    }
+
+    .contact-box {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 22px 24px; display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: center;
+    }
+    .contact-box a { font-weight: 600; text-decoration: none; }
+    .contact-box a:hover { text-decoration: underline; }
+    .note { margin-top: 18px; color: var(--muted); font-size: .95rem; }
+
+    footer { border-top: 1px solid var(--border); margin-top: 28px; padding: 22px 0 32px; color: var(--muted); font-size: .9rem; }
+    footer .container { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; }
+    footer a { color: var(--muted); }
+
+    @media (max-width: 600px) {
+      .container { width: calc(100% - 32px); }
+      .hero { padding: 52px 0 44px; }
+      .experience { padding: 20px; }
+      .project { padding: 18px; }
+    }
+    @media print {
+      .hero { background: #fff; color: #000; padding: 0; }
+      .hero::before, .hero::after, .actions { display: none; }
+      .eyebrow, .role, .lead { color: #333; }
+      body { background: #fff; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <p class="eyebrow">Портфолио</p>
+      <h1>Илья Ильинский</h1>
+      <p class="role">Разработчик и аналитик данных</p>
+      <p class="lead">ИИ-помощники по документам · сбор и обработка данных · автоматизация</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#projects">Смотреть проекты</a>
+        <a class="btn btn-ghost" href="https://t.me/prof410">Telegram @prof410</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="about">
+      <p class="section-label">01 · Обо мне</p>
+      <h2>Коротко</h2>
+      <div class="about">
+        <p>Работаю в электроэнергетике: аналитика данных, сбор и обработка информации, автоматизация процессов. Делаю инструменты, которые убирают ручную работу: парсеры, Telegram-боты, отчёты, ИИ-поиск по документам.</p>
+        <p>Люблю доводить задачу от идеи до работающего сервиса — от сбора данных до интерфейса и внедрения.</p>
+      </div>
+    </section>
+
+    <section id="experience">
+      <p class="section-label">02 · Опыт</p>
+      <h2>Чем занимаюсь</h2>
+      <div class="experience">
+        <h3>Аналитик данных / разработчик</h3>
+        <p class="exp-meta">электроэнергетика · 3 года</p>
+        <ul>
+          <li>аналитика данных и подготовка сводных материалов;</li>
+          <li>сбор, обработка и ведение баз данных; Excel и Google Таблицы;</li>
+          <li>разработка внутренних ИИ-инструментов и автоматизация процессов.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="projects">
+      <p class="section-label">03 · Проекты</p>
+      <h2>Что я сделал</h2>
+      <div class="projects-grid">
+        <article class="project">
+          <div class="project-top"><span class="project-num">01</span><span class="tag">RAG · LLM</span></div>
+          <h3>RAG4 — ИИ-консультант по нормативным документам</h3>
+          <p>Внутренний корпоративный сервис: отвечает на вопросы сотрудников по нормативным документам электроэнергетики и показывает, из какого документа и пункта взят ответ. Включает реестр документов, проверку актуальности редакций, разграничение доступа и журнал действий.</p>
+        </article>
+
+        <article class="project">
+          <div class="project-top"><span class="project-num">02</span><span class="tag">Данные · парсинг</span></div>
+          <h3>Парсинг ПУНЦ</h3>
+          <p>Автоматический сбор и разбор данных о предельных уровнях нерегулируемых цен с сайта АТС (atsenergo.ru): скачивание файлов, обработка и сборка сводных таблиц по 134 участникам рынка за месяц.</p>
+        </article>
+
+        <article class="project">
+          <div class="project-top"><span class="project-num">03</span><span class="tag">Сбор данных</span></div>
+          <h3>Сбор данных с сайтов ГП</h3>
+          <p>Автоматический сбор и анализ данных с сайтов гарантирующих поставщиков.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="stack">
+      <p class="section-label">04 · Стек</p>
+      <h2>Инструменты</h2>
+      <div class="stack-group">
+        <h3>Данные</h3>
+        <div class="chips"><span class="chip">Python</span><span class="chip">pandas</span><span class="chip">Excel</span><span class="chip">Google Таблицы</span><span class="chip">Jupyter</span></div>
+      </div>
+      <div class="stack-group">
+        <h3>Web</h3>
+        <div class="chips"><span class="chip">FastAPI</span><span class="chip">React</span></div>
+      </div>
+      <div class="stack-group">
+        <h3>ИИ и интеграции</h3>
+        <div class="chips"><span class="chip">LLM</span><span class="chip">RAG</span><span class="chip">Telegram</span><span class="chip">Telethon</span></div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <p class="section-label">05 · Контакты</p>
+      <h2>Связаться</h2>
+      <div class="contact-box">
+        <a href="https://t.me/prof410">Telegram: @prof410</a>
+        <a href="mailto:prof410412@gmail.com">prof410412@gmail.com</a>
+        <a href="https://github.com/Prof410">github.com/Prof410</a>
+      </div>
+      <p class="note">Открыт к интересным задачам: автоматизация, RAG, сбор и обработка данных.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <span>© 2026 Илья Ильинский</span>
+      <span><a href="https://github.com/Prof410">GitHub</a> · <a href="https://t.me/prof410">Telegram</a></span>
+    </div>
+  </footer>
+</body>
+</html>

@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Илья Ильинский — разработчик и аналитик данных</title>
-  <meta name="description" content="Портфолио Ильи Ильинского: ИИ-помощники по документам, сбор и обработка данных, автоматизация.">
-  <meta property="og:title" content="Илья Ильинский — разработчик и аналитик данных">
-  <meta property="og:description" content="ИИ-помощники по документам · сбор и обработка данных · автоматизация">
+  <title>Илья Ильинский — Python-разработчик и аналитик данных</title>
+  <meta name="description" content="Портфолио Ильи Ильинского: Python-разработка, аналитика данных, ИИ-помощники по документам.">
+  <meta property="og:title" content="Илья Ильинский — Python-разработчик и аналитик данных">
+  <meta property="og:description" content="Python-разработка, аналитика данных, ИИ-помощники по документам.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://prof410.github.io/">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e2440'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='36' font-weight='700' text-anchor='middle' fill='%23ffffff'%3EИ%3C/text%3E%3C/svg%3E">
@@ -34,7 +34,7 @@
     .hero {
       position: relative;
       overflow: hidden;
-      padding: 72px 0 60px;
+      padding: 64px 0 58px;
       color: #fff;
       background:
         radial-gradient(70% 120% at 92% 0%, rgba(59,130,246,.35), transparent 55%),
@@ -50,19 +50,34 @@
     .hero::before { width: 420px; height: 420px; right: -140px; top: -170px; }
     .hero::after { width: 280px; height: 280px; right: -70px; top: -100px; }
     .hero .container { position: relative; z-index: 1; }
+    .hero-inner { display: flex; align-items: center; justify-content: space-between; gap: 36px; }
+    .hero-text { min-width: 0; }
+    .hero-photo { flex: 0 0 auto; }
+    .hero-photo img {
+      display: block;
+      width: 180px;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 4px solid rgba(255,255,255,.25);
+      box-shadow: 0 18px 40px rgba(0,0,0,.35);
+    }
     .eyebrow { margin: 0; color: #8fb7da; font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
     h1 { margin: 10px 0 4px; font-size: clamp(2.4rem, 6vw, 3.8rem); line-height: 1.1; letter-spacing: -.02em; }
     .role { margin: 0; font-size: clamp(1.1rem, 2.2vw, 1.4rem); color: #c9def2; }
-    .lead { max-width: 620px; margin: 18px 0 28px; color: #a9c3db; font-size: 1.02rem; }
-    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 26px; }
     .btn { display: inline-block; padding: 11px 18px; border-radius: 10px; font-weight: 600; text-decoration: none; }
     .btn-primary { background: #fff; color: #0d2a47; }
-    .btn-ghost { color: #fff; border: 1px solid rgba(255,255,255,.3); }
     .btn:hover { opacity: .9; }
+    .btn-icon {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 44px; height: 44px; border-radius: 10px;
+      color: #fff; border: 1px solid rgba(255,255,255,.3); text-decoration: none;
+    }
+    .btn-icon:hover { background: rgba(255,255,255,.1); }
 
     main { padding: 28px 0 24px; }
     section { padding: 36px 0 8px; }
-    .section-label { margin: 0 0 6px; color: var(--accent); font-size: 12px; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; }
     h2 { margin: 0 0 16px; font-size: clamp(1.5rem, 3vw, 2rem); letter-spacing: -.01em; }
     p { margin: 0 0 12px; }
     .muted { color: var(--muted); }
@@ -114,49 +129,55 @@
     footer .container { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; }
     footer a { color: var(--muted); }
 
-    @media (max-width: 600px) {
+    @media (max-width: 700px) {
       .container { width: calc(100% - 32px); }
-      .hero { padding: 52px 0 44px; }
+      .hero { padding: 48px 0 42px; }
+      .hero-inner { flex-direction: column-reverse; align-items: flex-start; gap: 22px; }
+      .hero-photo img { width: 112px; height: 112px; }
       .experience { padding: 20px; }
       .project { padding: 18px; }
     }
     @media print {
       .hero { background: #fff; color: #000; padding: 0; }
       .hero::before, .hero::after, .actions { display: none; }
-      .eyebrow, .role, .lead { color: #333; }
+      .eyebrow, .role { color: #333; }
       body { background: #fff; }
     }
   </style>
 </head>
 <body>
   <header class="hero">
-    <div class="container">
-      <p class="eyebrow">Портфолио</p>
-      <h1>Илья Ильинский</h1>
-      <p class="role">Разработчик и аналитик данных</p>
-      <p class="lead">ИИ-помощники по документам · сбор и обработка данных · автоматизация</p>
-      <div class="actions">
-        <a class="btn btn-primary" href="#projects">Смотреть проекты</a>
-        <a class="btn btn-ghost" href="https://t.me/prof410">Telegram @prof410</a>
+    <div class="container hero-inner">
+      <div class="hero-text">
+        <p class="eyebrow">Портфолио</p>
+        <h1>Илья Ильинский</h1>
+        <p class="role">Python-разработчик и аналитик данных</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#projects">Проекты</a>
+          <a class="btn-icon" href="https://t.me/prof410" aria-label="Telegram" title="Telegram">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="hero-photo">
+        <img src="assets/avatar.jpg" alt="Илья Ильинский">
       </div>
     </div>
   </header>
 
   <main class="container">
     <section id="about">
-      <p class="section-label">01 · Обо мне</p>
-      <h2>Коротко</h2>
+      <h2>Обо мне</h2>
       <div class="about">
-        <p>Работаю в электроэнергетике: аналитика данных, сбор и обработка информации, автоматизация процессов. Делаю инструменты, которые убирают ручную работу: парсеры, Telegram-боты, отчёты, ИИ-поиск по документам.</p>
+        <p>Работаю в электроэнергетике: аналитика данных, сбор и обработка информации, автоматизация процессов. Пишу на Python: парсеры, Telegram-боты, отчёты, ИИ-поиск по документам.</p>
         <p>Люблю доводить задачу от идеи до работающего сервиса — от сбора данных до интерфейса и внедрения.</p>
       </div>
     </section>
 
     <section id="experience">
-      <p class="section-label">02 · Опыт</p>
-      <h2>Чем занимаюсь</h2>
+      <h2>Опыт</h2>
       <div class="experience">
-        <h3>Аналитик данных / разработчик</h3>
+        <h3>Python-разработчик / аналитик данных</h3>
         <p class="exp-meta">электроэнергетика · 3 года</p>
         <ul>
           <li>аналитика данных и подготовка сводных материалов;</li>
@@ -167,8 +188,7 @@
     </section>
 
     <section id="projects">
-      <p class="section-label">03 · Проекты</p>
-      <h2>Что я сделал</h2>
+      <h2>Проекты</h2>
       <div class="projects-grid">
         <article class="project">
           <div class="project-top"><span class="project-num">01</span><span class="tag">RAG · LLM</span></div>
@@ -191,8 +211,7 @@
     </section>
 
     <section id="stack">
-      <p class="section-label">04 · Стек</p>
-      <h2>Инструменты</h2>
+      <h2>Стек</h2>
       <div class="stack-group">
         <h3>Данные</h3>
         <div class="chips"><span class="chip">Python</span><span class="chip">pandas</span><span class="chip">Excel</span><span class="chip">Google Таблицы</span><span class="chip">Jupyter</span></div>
@@ -208,8 +227,7 @@
     </section>
 
     <section id="contact">
-      <p class="section-label">05 · Контакты</p>
-      <h2>Связаться</h2>
+      <h2>Контакты</h2>
       <div class="contact-box">
         <a href="https://t.me/prof410">Telegram: @prof410</a>
         <a href="mailto:prof410412@gmail.com">prof410412@gmail.com</a>

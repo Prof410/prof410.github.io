@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Илья Ильинский — Python-разработка и аналитика данных</title>
-  <meta name="description" content="Илья Ильинский — Python-разработка и аналитика данных. Проекты: RAG4, парсинг ПУНЦ, сбор данных с сайтов ГП.">
+  <meta name="description" content="Илья Ильинский — Python-разработка и аналитика данных. Проекты: корпоративный консультант по базе ИИ, парсинг ПУНЦ, сбор данных с сайтов ГП.">
   <meta property="og:title" content="Илья Ильинский — Python-разработка и аналитика данных">
   <meta property="og:description" content="Python-разработка, аналитика данных, ИИ-инструменты.">
   <meta property="og:type" content="website">
@@ -83,9 +83,12 @@
     .about { max-width: 760px; }
 
     .project-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--border); }
-    .project-list li { display: grid; grid-template-columns: 46px 1fr; gap: 18px; padding: 22px 0; border-bottom: 1px solid var(--border); }
-    .project-num { color: #8aa1b8; font-size: .85rem; font-weight: 700; letter-spacing: .08em; padding-top: 5px; }
+    .project-list li { display: grid; grid-template-columns: 86px 1fr; gap: 20px; padding: 26px 0; border-bottom: 1px solid var(--border); }
+    .project-num { color: #9fb3c8; font-size: 2.5rem; font-weight: 600; line-height: 1; letter-spacing: -.02em; padding-top: 2px; font-variant-numeric: tabular-nums; }
     .project-list h3 { margin: 0 0 6px; font-size: 1.12rem; line-height: 1.35; }
+    .project-list h3 a { color: var(--accent); text-decoration: none; }
+    .project-list h3 a:hover { text-decoration: underline; }
+    .project-list h3 a::after { content: " ↗"; font-size: .78em; font-weight: 500; white-space: nowrap; }
     .project-list p { margin: 0; color: var(--muted); font-size: .95rem; }
     .project-list p + p { margin-top: 10px; }
 
@@ -133,6 +136,8 @@
       .hero { padding: 42px 0 38px; }
       .hero-inner { flex-direction: column-reverse; align-items: flex-start; gap: 22px; }
       .hero-photo img { width: 150px; height: 150px; }
+      .project-list li { grid-template-columns: 62px 1fr; gap: 12px; }
+      .project-num { font-size: 2rem; }
     }
     @media print {
       .hero { background: #fff; color: #000; padding: 0; }
@@ -175,7 +180,7 @@
         <li>
           <span class="project-num">01</span>
           <div>
-            <h3>RAG4 — ИИ-консультант по нормативным документам</h3>
+            <h3><a class="project-link" href="https://github.com/Prof410/rag4-showcase" target="_blank" rel="noopener">Корпоративный консультант по базе ИИ по нормативным документам</a></h3>
             <p>Внутренний веб-сервис: сотрудники задают вопросы по нормативным документам электроэнергетики и получают ответы со ссылками на конкретный документ и пункт. Документы (Word, PDF) загружаются в базу, разбиваются на смысловые фрагменты и индексируются; поиск гибридный — BM25 + FAISS на локальных эмбеддингах sentence-transformers, ответ формирует LLM (DeepSeek). Стек: FastAPI, React + TypeScript, SQLite.</p>
             <p>Сервис ведёт реестр документов (название, дата, редакция, источник, дата загрузки), проверяет актуальность редакций и уведомляет о новых, хранит архив старых редакций. Есть разграничение доступа, журнал действий и отчёты, оценка ответов, избранное, рабочие пространства и экспорт в Word. Работает во внутреннем контуре организации.</p>
           </div>
@@ -183,14 +188,14 @@
         <li>
           <span class="project-num">02</span>
           <div>
-            <h3>Парсинг ПУНЦ</h3>
+            <h3><a class="project-link" href="https://github.com/Prof410/punts-parser" target="_blank" rel="noopener">Парсинг ПУНЦ</a></h3>
             <p>Автоматический сбор и разбор данных о предельных уровнях нерегулируемых цен с сайта АТС (atsenergo.ru): скачивание файлов, обработка и сборка сводных таблиц по 134 участникам рынка за месяц.</p>
           </div>
         </li>
         <li>
           <span class="project-num">03</span>
           <div>
-            <h3>Сбор данных с сайтов ГП</h3>
+            <h3><a class="project-link" href="https://github.com/Prof410/gp-sites-parser" target="_blank" rel="noopener">Сбор данных с сайтов ГП</a></h3>
             <p>Автоматический сбор и анализ данных с сайтов гарантирующих поставщиков.</p>
           </div>
         </li>
